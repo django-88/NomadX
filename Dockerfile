@@ -22,7 +22,7 @@ RUN curl -fsSL "https://ziglang.org/download/${ZIG_VERSION}/zig-x86_64-linux-${Z
 
 RUN zig version
 
-RUN pip3 install mythic-container==0.6.0
+RUN pip3 install mythic-container==0.7.0rc11
 
 WORKDIR /Mythic/
 

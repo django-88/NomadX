@@ -165,7 +165,7 @@ class NomadX(PayloadType):
     author = "@django-88"
     supported_os = [SupportedOS.Windows]
     wrapper = False
-    wrapped_payloads = []
+    wrapper_payload_requirements = []
     note = (
         "NomadX - Windows x64 Zig implant. "
         "Mythic check-in/get_tasking/post_response with the existing AES-CBC/HMAC "
@@ -420,7 +420,7 @@ class NomadX(PayloadType):
 
             agent_uuid = self.uuid
 
-            await SendMythicRPCPayloadUpdatebuildStep(MythicRPCPayloadUpdateBuildStepMessage(
+            await SendMythicRPCPayloadUpdateBuildStep(MythicRPCPayloadUpdateBuildStepMessage(
                 PayloadUUID=self.uuid,
                 StepName="Stamping Config",
                 StepStdout=f"C2: {callback_host}:{callback_port}",
@@ -494,7 +494,7 @@ class NomadX(PayloadType):
                     resp.build_message = "Unsupported output type"
                     return resp
 
-                await SendMythicRPCPayloadUpdatebuildStep(MythicRPCPayloadUpdateBuildStepMessage(
+                await SendMythicRPCPayloadUpdateBuildStep(MythicRPCPayloadUpdateBuildStepMessage(
                     PayloadUUID=self.uuid,
                     StepName="Compiling",
                     StepStdout=f"Cross-compiling {output_type} with Zig...",
@@ -652,7 +652,7 @@ END
                 with open(output_file, "rb") as f:
                     payload_bytes = f.read()
 
-                await SendMythicRPCPayloadUpdatebuildStep(MythicRPCPayloadUpdateBuildStepMessage(
+                await SendMythicRPCPayloadUpdateBuildStep(MythicRPCPayloadUpdateBuildStepMessage(
                     PayloadUUID=self.uuid,
                     StepName="Packaging",
                     StepStdout=f"{output_type.upper()} built: {len(payload_bytes)} bytes",
@@ -662,6 +662,14 @@ END
                 resp.status = BuildStatus.Success
                 resp.payload = payload_bytes
                 resp.build_message = f"NomadX Zig {output_type} built ({len(payload_bytes)} bytes)"
+                resp.build_metadata = PayloadBuildMetadata(
+                    architecture=PayloadBuildMetadataArchitecture.X64,
+                    format={
+                        "exe": PayloadBuildMetadataFormat.Exe,
+                        "dll": PayloadBuildMetadataFormat.Dll,
+                        "shellcode": PayloadBuildMetadataFormat.Shellcode,
+                    }[output_type],
+                )
 
             finally:
                 shutil.rmtree(build_dir, ignore_errors=True)

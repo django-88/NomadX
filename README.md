@@ -11,7 +11,7 @@
 
 <p align="center">
   <img alt="Zig" src="https://img.shields.io/badge/Zig-0.17.1-f7a41d?logo=zig&logoColor=white">
-  <img alt="Mythic" src="https://img.shields.io/badge/Mythic-3.x-6f42c1">
+  <img alt="Mythic" src="https://img.shields.io/badge/Mythic-4.x-6f42c1">
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-0078D4?logo=windows&logoColor=white">
   <img alt="License" src="https://img.shields.io/badge/license-BSD--2--Clause-blue">
 </p>
@@ -70,7 +70,7 @@ Deeper design notes are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 - **Build host:** Linux (recommended) or Windows
 - **Compiler:** Zig **0.17.1**
 - **Python:** 3.11+
-- **Mythic:** 3.x with the `http` C2 profile
+- **Mythic:** 4.x with the `http` C2 profile
 - **Cross-build tools:** `mingw-w64` for VERSIONINFO/windres and the custom
   donut converter
 - **Testing:** a Windows x64 VM or host for live payload validation

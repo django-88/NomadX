@@ -164,7 +164,7 @@ class ExecuteCoffCommand(CommandBase):
         if bof_file_id:
             fileSearchResp = await SendMythicRPCFileSearch(MythicRPCFileSearchMessage(
                 TaskID=taskData.Task.ID,
-                AgentFileId=bof_file_id
+                AgentFileID=bof_file_id
             ))
             if not fileSearchResp.Success:
                 raise Exception(f"Failed to find uploaded file: {fileSearchResp.Error}")
@@ -175,10 +175,10 @@ class ExecuteCoffCommand(CommandBase):
 
             # Prefer inline BOF bytes: this avoids a second WinINet round trip
             # (and the 12150/EDR failure mode) and works for Forge, which only
-            # passes an AgentFileId.  Keep bof_id as a fallback for very large
+            # passes an AgentFileID.  Keep bof_id as a fallback for very large
             # BOFs or if Mythic returns no content.
             content_resp = await SendMythicRPCFileGetContent(MythicRPCFileGetContentMessage(
-                AgentFileId=bof_file_id
+                AgentFileID=bof_file_id
             ))
             if content_resp.Success and content_resp.Content:
                 taskData.args.add_arg("bof_data", content_resp.Content.hex(),
@@ -192,9 +192,9 @@ class ExecuteCoffCommand(CommandBase):
                 Filename=taskData.args.get_arg("coff_name")
             ))
             if file_resp.Success and len(file_resp.Files) > 0:
-                found_id = file_resp.Files[0].AgentFileId
+                found_id = file_resp.Files[0].AgentFileID
                 content_resp = await SendMythicRPCFileGetContent(MythicRPCFileGetContentMessage(
-                    AgentFileId=found_id
+                    AgentFileID=found_id
                 ))
                 if content_resp.Success and content_resp.Content:
                     taskData.args.add_arg("bof_data", content_resp.Content.hex(),

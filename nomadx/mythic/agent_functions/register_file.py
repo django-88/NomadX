@@ -63,7 +63,7 @@ class RegisterFileCommand(CommandBase):
         taskData.args.add_arg("file_id", taskData.args.get_arg("file"),
                               parameter_group_info=[ParameterGroupInfo(group_name="Default")])
         content_resp = await SendMythicRPCFileGetContent(MythicRPCFileGetContentMessage(
-            AgentFileId=taskData.args.get_arg("file")
+            AgentFileID=taskData.args.get_arg("file")
         ))
         if content_resp.Success and content_resp.Content:
             taskData.args.add_arg("file_data", content_resp.Content.hex(),

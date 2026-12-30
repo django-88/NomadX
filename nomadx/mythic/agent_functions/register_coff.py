@@ -29,7 +29,7 @@ class RegisterCoffCommand(CommandBase):
         )
         file_resp = await SendMythicRPCFileSearch(MythicRPCFileSearchMessage(
             TaskID=taskData.Task.ID,
-            AgentFileId=taskData.args.get_arg("file")
+            AgentFileID=taskData.args.get_arg("file")
         ))
         if file_resp.Success and len(file_resp.Files) > 0:
             original_file_name = file_resp.Files[0].Filename
@@ -46,7 +46,7 @@ class RegisterCoffCommand(CommandBase):
         # agent-initiated WinINet download (which can fail with 12150 behind
         # EDR/proxies).  The agent accepts file_data as a cache-only path.
         content_resp = await SendMythicRPCFileGetContent(MythicRPCFileGetContentMessage(
-            AgentFileId=taskData.args.get_arg("file")
+            AgentFileID=taskData.args.get_arg("file")
         ))
         if content_resp.Success and content_resp.Content:
             taskData.args.add_arg("file_data", content_resp.Content.hex(),

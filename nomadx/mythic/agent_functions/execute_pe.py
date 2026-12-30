@@ -102,7 +102,7 @@ class ExecutePeCommand(CommandBase):
                 TaskID=taskData.Task.ID, AgentFileID=file_id))
             if not file_resp.Success or len(file_resp.Files) == 0:
                 raise Exception("Failed to find uploaded PE file")
-            taskData.args.add_arg("file_id", file_resp.Files[0].AgentFileId)
+            taskData.args.add_arg("file_id", file_resp.Files[0].AgentFileID)
             taskData.args.add_arg("file_name", file_resp.Files[0].Filename)
             taskData.args.remove_arg("pe_file")
         else:
@@ -111,7 +111,7 @@ class ExecutePeCommand(CommandBase):
                 TaskID=taskData.Task.ID, Filename=name))
             if not file_resp.Success or len(file_resp.Files) == 0:
                 raise Exception(f"Failed to find PE file: {name}")
-            taskData.args.add_arg("file_id", file_resp.Files[0].AgentFileId)
+            taskData.args.add_arg("file_id", file_resp.Files[0].AgentFileID)
             taskData.args.add_arg("file_name", file_resp.Files[0].Filename)
 
         response.DisplayParams = taskData.args.get_arg("file_name") or taskData.args.get_arg("pe_name")
